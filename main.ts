@@ -24,6 +24,11 @@ function validate(label: string): void {
   if (label.includes("\n") || label.includes("\r")) {
     throw new Error("label must be a single line");
   }
+  // Plain-text cleanliness: a one-line label should use single spaces
+  // only — no double spaces, and no tabs that could render unpredictably.
+  if (/  /.test(label) || label.includes("\t")) {
+    throw new Error("label must not contain consecutive spaces or tab characters");
+  }
   const words = label.split(/\s+/).filter(Boolean);
   if (words.length > MAX_WORDS) {
     throw new Error(`label is ${words.length} words, must be at most ${MAX_WORDS}`);
